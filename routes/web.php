@@ -26,8 +26,9 @@ Route::prefix('student')->name('student.')->middleware('auth.role:student')->gro
     Route::get('/grades', [StudentGrade::class, 'index'])->name('grades');
     Route::get('/bulletins', [StudentBulletin::class, 'index'])->name('bulletins');
     Route::get('/bulletins/{id}/download', [StudentBulletin::class, 'download'])->name('bulletins.download');
-    Route::get('/report', [StudentReport::class, 'index'])->name('report');
+    // Route::get('/report', [StudentReport::class, 'index'])->name('report');
     Route::post('/report', [StudentReport::class, 'store'])->name('report.store');
+    Route::get('/report', [StudentReport::class, 'index'])->name('report');
 });
 
 Route::prefix('teacher')->name('teacher.')->middleware('auth.role:teacher')->group(function () {

@@ -15,7 +15,13 @@ class CheckRole
         }
 
         if (Auth::user()->role !== $role) {
-            abort(403, 'Unauthorized.');
+            // Au lieu de abort(403), on redirige vers le bon dashboard
+            return match(Auth::user()->role) {
+                'student'         => redirect()->route('student.dashboard'),
+                'teacher'         => redirect()->route('teacher.dashboard'),
+                'department_head' => redirect()->route('department.dashboard'),
+                default           => redirect()->route('login'),
+            };
         }
 
         return $next($request);

@@ -349,7 +349,7 @@
         <a href="{{ route('welcome') }}" class="switch-role-btn">⇄ Changer de rôle</a>
     </div> -->
     <div class="sidebar-footer">
-    <a href="{{ route('welcome') }}" class="switch-role-btn">Changer de Role</a>
+    <!-- <a href="{{ route('welcome') }}" class="switch-role-btn">Changer de Role</a> -->
     
     <form method="POST" action="{{ route('logout') }}" style="margin-top: 15px;">
         @csrf
