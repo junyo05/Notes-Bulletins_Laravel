@@ -9,6 +9,10 @@
     ],
     "license": "MIT",
     "require": {
+<<<<<<< HEAD
+=======
+        "barryvdh/laravel-dompdf": "^3.0",
+>>>>>>> e1617b859cbfa5c6ca6e309f7b426888502acbb2
         "php": "^8.2",
         "laravel/framework": "^12.0",
         "laravel/tinker": "^2.10.1"

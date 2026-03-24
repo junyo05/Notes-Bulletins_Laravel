@@ -66,14 +66,19 @@ class BulletinController extends Controller
 
     public function download($id)
     {
-        $bulletin = Bulletin::findOrFail($id);
-        // À implémenter avec une lib PDF (ex: barryvdh/laravel-dompdf)
-        return back()->with('info', 'PDF generation coming soon.');
+        $bulletin = Bulletin::with('student.user')->findOrFail($id);
+        if (!class_exists(\Barryvdh\DomPDF\Facade\Pdf::class)) {
+            return back()->with('info', 'Installez le package PDF : composer require barryvdh/laravel-dompdf');
+        }
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('pdf.bulletin', compact('bulletin'));
+        $filename = 'bulletin-' . ($bulletin->student->numero_etudiant ?? $bulletin->id) . '-' . $bulletin->niveau . '-' . $bulletin->semestre . '.pdf';
+        return $pdf->download($filename);
     }
 
     public function preview($id)
     {
+        $head     = auth()->user()->departmentHead;
         $bulletin = Bulletin::with('student.user')->findOrFail($id);
-        return view('department.bulletin-preview', compact('bulletin'));
+        return view('department.bulletin-preview', compact('head', 'bulletin'));
     }
 }

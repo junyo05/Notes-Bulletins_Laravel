@@ -55,7 +55,7 @@
     <div class="stat-card">
         <div>
             <div class="stat-label">Cours donnés</div>
-            <div class="stat-value">{{ $teacher->courses_count ?? 4 }}</div>
+            <div class="stat-value">{{ $courses->count() ?? 4 }}</div>
             <div class="stat-sub">Cette année académique</div>
         </div>
         <div class="stat-icon">📖</div>

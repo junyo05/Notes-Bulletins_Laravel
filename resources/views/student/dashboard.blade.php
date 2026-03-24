@@ -38,8 +38,8 @@
     <div class="stat-card">
         <div>
             <div class="stat-label">Moyenne Globale</div>
-            <div class="stat-value">{{ $student->overall_average ?? '13.96' }}</div>
-            <div class="stat-sub">{{ $student->validated_semesters ?? 4 }} semestre valider</div>
+            <div class="stat-value">{{ $overallAverage ?? '13.96' }}</div>
+            <div class="stat-sub">{{ $validatedSemesters ?? 4 }} semestre(s) validé(s)</div>
         </div>
         <div class="stat-icon">icone</div>
     </div>
@@ -48,7 +48,7 @@
         <div>
             <div class="stat-label">Semestre en cours</div>
             <div class="stat-value" style="font-size:20px; margin-top:4px;">{{ $currentSemester->label ?? 'L3 - Semester 1' }}</div>
-            <div class="stat-sub">{{ $currentSemester->period ?? 'Sept 2024 - Jan 2025' }}</div>
+            <div class="stat-sub">{{ $currentSemester->period ?? '2024-2025' }}</div>
         </div>
         <div class="stat-icon">📅</div>
     </div>

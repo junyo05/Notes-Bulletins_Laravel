@@ -15,19 +15,22 @@ class GradeController extends Controller
             ->orderBy('semestre')
             ->get();
 
-        // Semestre actif — par défaut le dernier
-        $activeSemester = $semesters->last();
+        // Semestre actif : dernier bulletin ou niveau actuel S1
+        $activeBulletin = $semesters->last();
+        $level = $activeBulletin?->niveau ?? $student->niveau;
+        $semestre = $activeBulletin?->semestre ?? 'S1';
+        $year = $activeBulletin?->annee_universitaire ?? date('Y') . '-' . (date('Y') + 1);
 
         $grades = $student->grades()
             ->with('course')
             ->whereHas('course', fn($q) =>
-                $q->where('niveau', $student->niveau)
-                  ->where('annee_universitaire', '2024-2025')
-                  ->where('semestre', 'S1')
+                $q->where('niveau', $level)
+                  ->where('annee_universitaire', $year)
+                  ->where('semestre', $semestre)
             )
             ->get();
 
-        $semesterAverage = $grades->avg('note_finale');
+        $semesterAverage = $grades->isEmpty() ? null : $grades->avg('note_finale');
 
         return view('student.grades', compact(
             'student',

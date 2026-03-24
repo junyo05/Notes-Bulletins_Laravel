@@ -20,6 +20,6 @@ class StudentController extends Controller
         $head = auth()->user()->departmentHead;
         $student->load(['user', 'grades.course', 'bulletins', 'reports']);
 
-        return view('department.students', compact('head', 'student'));
+        return view('department.student-show', compact('head', 'student'));
     }
 }

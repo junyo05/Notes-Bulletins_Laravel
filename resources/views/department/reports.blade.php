@@ -125,17 +125,29 @@
         </div>
         <div class="card-body">
             @forelse($reports ?? [] as $report)
+<<<<<<< HEAD
                 <div class="report-item {{ $loop->first ? 'selected' : '' }}">
+=======
+                <a href="{{ route('department.reports', ['report' => $report->id]) }}" class="report-item {{ ($selectedReport->id ?? null) == $report->id ? 'selected' : '' }}" style="text-decoration:none;color:inherit;display:block">
+>>>>>>> e1617b859cbfa5c6ca6e309f7b426888502acbb2
                     <div class="report-header">
                         <div>
                             <div class="report-name">{{ $report->student_name }}</div>
                             <div class="report-subject">{{ $report->subject }}</div>
                         </div>
+<<<<<<< HEAD
                         <span class="badge badge-{{ strtolower(str_replace(' ','',$report->status)) }}">{{ $report->status }}</span>
                     </div>
                     <div class="report-desc">{{ Str::limit($report->description, 80) }}</div>
                     <div class="report-date">{{ $report->created_at->format('d M Y') }}</div>
                 </div>
+=======
+                        <span class="badge badge-{{ $report->status_class }}">{{ $report->status_label }}</span>
+                    </div>
+                    <div class="report-desc">{{ Str::limit($report->description, 80) }}</div>
+                    <div class="report-date">{{ $report->created_at->format('d M Y') }}</div>
+                </a>
+>>>>>>> e1617b859cbfa5c6ca6e309f7b426888502acbb2
             @empty
             <div class="report-item selected">
                 <div class="report-header">
@@ -179,6 +191,7 @@
         <div class="card">
             <div class="card-header">
                 <span class="card-title">Détail du rapport</span>
+<<<<<<< HEAD
                 <span class="badge badge-resolved">Resolved</span>
             </div>
             <div class="card-body" style="padding: 22px">
@@ -204,17 +217,54 @@
                     <div class="detail-value" style="line-height:1.5">
                         La note semble incorrecte après le recalcul de la moyenne pondérée. J'ai obtenu 16/20 au TD, 14/20 au TP et 12/20 à l'examen, mais la note finale affichée est 12,5 ce qui ne correspond pas.
                     </div>
+=======
+                @if(isset($selectedReport))
+                <span class="badge badge-{{ $selectedReport->status_class }}">{{ $selectedReport->status_label }}</span>
+                @endif
+            </div>
+            <div class="card-body" style="padding: 22px">
+                @if(isset($selectedReport))
+                <div class="detail-field">
+                    <div class="detail-label">Étudiant</div>
+                    <div class="detail-value" style="font-weight:600">{{ $selectedReport->student_name }}</div>
+                    <div class="detail-value" style="color:#6b7a99;font-size:12px">{{ $selectedReport->student->numero_etudiant ?? '—' }} — {{ $selectedReport->student->niveau ?? '—' }}</div>
+                </div>
+                <div class="detail-field">
+                    <div class="detail-label">Sujet</div>
+                    <div class="detail-value">{{ $selectedReport->subject }}</div>
+                </div>
+                <div class="detail-field">
+                    <div class="detail-label">Type</div>
+                    <div class="detail-value">{{ $selectedReport->type_label }}</div>
+                </div>
+                <div class="detail-field">
+                    <div class="detail-label">Soumis</div>
+                    <div class="detail-value">{{ $selectedReport->created_at->format('d M Y \à H:i') }}</div>
+                </div>
+                <div class="detail-field">
+                    <div class="detail-label">Description</div>
+                    <div class="detail-value" style="line-height:1.5">{{ $selectedReport->description }}</div>
+>>>>>>> e1617b859cbfa5c6ca6e309f7b426888502acbb2
                 </div>
 
                 <hr style="border:none;border-top:1px solid #dde3f0;margin: 16px 0">
 
+<<<<<<< HEAD
                 <form method="POST" action="{{ route('department.reports.update', 1) }}">
+=======
+                <form method="POST" action="{{ route('department.reports.update', $selectedReport->id) }}">
+>>>>>>> e1617b859cbfa5c6ca6e309f7b426888502acbb2
                     @csrf
                     @method('PATCH')
 
                     <div class="detail-field">
+<<<<<<< HEAD
                         <div class="detail-label">Response</div>
                         <textarea name="response" class="response-textarea" placeholder="Écrire une réponse à l'étudiant..."></textarea>Grade verified — calculation was correct (coefficient weighting: TD 20%, TP 30%, Exam 50%). Will contact teacher to confirm.</textarea>
+=======
+                        <div class="detail-label">Réponse</div>
+                        <textarea name="reponse" class="response-textarea" placeholder="Écrire une réponse à l'étudiant...">{{ old('reponse', $selectedReport->reponse) }}</textarea>
+>>>>>>> e1617b859cbfa5c6ca6e309f7b426888502acbb2
                     </div>
 
                     <div class="status-actions">
@@ -222,6 +272,12 @@
                         <button type="submit" name="status" value="resolved" class="btn btn-primary btn-sm">✓ Marquer comme résolu</button>
                     </div>
                 </form>
+<<<<<<< HEAD
+=======
+                @else
+                <p style="color:#6b7a99">Sélectionnez un rapport dans la liste.</p>
+                @endif
+>>>>>>> e1617b859cbfa5c6ca6e309f7b426888502acbb2
             </div>
         </div>
     </div>

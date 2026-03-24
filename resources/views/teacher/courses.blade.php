@@ -149,27 +149,28 @@
 </div>
 
 <!-- Grade entry for selected course -->
+@if(isset($course))
 <div class="card">
     <div class="card-header">
         <div>
-            <span class="card-title">INF201 — Structures de Donnees</span>
-            <span style="color:#6b7a99;font-size:13px;margin-left:12px">L2 - S1 &nbsp;·&nbsp; 48 students</span>
+            <span class="card-title">{{ $course->code }} — {{ $course->name }}</span>
+            <span style="color:#6b7a99;font-size:13px;margin-left:12px">{{ $course->level }} &nbsp;·&nbsp; {{ count($students ?? []) }} étudiant(s)</span>
         </div>
-        <span class="badge badge-not-submitted">Non soumis</span>
+        <span class="badge badge-{{ $course->status_class }}">{{ $course->status_label }}</span>
     </div>
 
-    @if(isset($course) && $course->is_locked)
+    @if($course->is_locked)
         <div class="locked-banner" style="margin:16px 22px 0">
             Ce cours est verrouillé pour la saisie des notes. Contactez l'administration pour plus d'informations.
         </div>
     @endif
 
-    <form method="POST" action="{{ route('teacher.courses.grades.store', $course->id ?? 1) }}">
+    <form method="POST" action="{{ route('teacher.courses.grades.store', $course->id) }}">
         @csrf
         <table class="grade-table">
             <thead>
                 <tr>
-                    <th>Etudiant ID</th>
+                    <th>N° étudiant</th>
                     <th>Nom</th>
                     <th>TD (/20)</th>
                     <th>TP (/20)</th>
@@ -180,28 +181,28 @@
             <tbody>
                 @forelse($students ?? [] as $student)
                 <tr>
-                    <td style="color:#6b7a99;font-size:12px">{{ $student->student_id }}</td>
-                    <td style="font-weight:500">{{ $student->name }}</td>
+                    <td style="color:#6b7a99;font-size:12px">{{ $student->numero_etudiant }}</td>
+                    <td style="font-weight:500">{{ $student->user->name ?? $student->name }}</td>
                     <td>
                         <input type="number" name="grades[{{ $student->id }}][td]" class="grade-input"
-                            value="{{ $student->grade->td ?? '' }}"
+                            value="{{ $student->grade->note_td ?? '' }}"
                             min="0" max="20" step="0.25"
                             {{ isset($course) && $course->is_locked ? 'readonly' : '' }}>
                     </td>
                     <td>
                         <input type="number" name="grades[{{ $student->id }}][tp]" class="grade-input"
-                            value="{{ $student->grade->tp ?? '' }}"
+                            value="{{ $student->grade->note_tp ?? '' }}"
                             min="0" max="20" step="0.25"
                             {{ isset($course) && $course->is_locked ? 'readonly' : '' }}>
                     </td>
                     <td>
                         <input type="number" name="grades[{{ $student->id }}][exam]" class="grade-input"
-                            value="{{ $student->grade->exam ?? '' }}"
+                            value="{{ $student->grade->note_exam ?? '' }}"
                             min="0" max="20" step="0.25"
                             {{ isset($course) && $course->is_locked ? 'readonly' : '' }}>
                     </td>
-                    <td style="font-weight:700;color:#1a2744">
-                        {{ $student->grade->final ?? '—' }}
+                    <td style="font-weight:700;color:#1a2744" class="final-grade-cell">
+                        {{ $student->grade && $student->grade->note_finale !== null ? round($student->grade->note_finale, 2) : '—' }}
                     </td>
                 </tr>
                 @empty
@@ -229,13 +230,20 @@
         <div class="form-actions">
             <button type="submit" name="action" value="save" class="btn btn-outline">Enregistrer</button>
             <button type="submit" name="action" value="submit" class="btn btn-primary"
-                onclick="return confirm('Submit grades for validation? This cannot be undone easily.')">
+                onclick="return confirm('Soumettre les notes pour validation ? Cette action pourra être difficile à annuler.')">
                 Soumettre les notes
             </button>
-            <span style="font-size:12px;color:#6b7a99;margin-left:auto">Last saved: {{ now()->format('d M Y H:i') }}</span>
+            <span style="font-size:12px;color:#6b7a99;margin-left:auto">Dernière sauvegarde : {{ now()->format('d/m/Y H:i') }}</span>
         </div>
     </form>
 </div>
+@else
+<div class="card">
+    <div class="card-body" style="padding: 28px; text-align: center; color: #6b7a99;">
+        <p>Sélectionnez un cours dans la liste ci-dessus pour saisir les notes.</p>
+    </div>
+</div>
+@endif
 
 @push('scripts')
 <script>
@@ -249,7 +257,8 @@ document.querySelectorAll('.grade-input').forEach(input => {
             const tp = parseFloat(inputs[1].value) || 0;
             const exam = parseFloat(inputs[2].value) || 0;
             const final = ((td * 0.2) + (tp * 0.3) + (exam * 0.5)).toFixed(2);
-            row.querySelector('td:last-child').textContent = isNaN(final) ? '—' : final;
+            const cell = row.querySelector('.final-grade-cell');
+            if (cell) cell.textContent = isNaN(final) || final === '0.00' ? '—' : final;
         }
         // Validate 0-20
         const val = parseFloat(this.value);

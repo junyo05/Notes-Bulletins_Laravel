@@ -137,10 +137,7 @@
                         @forelse($subjects ?? [] as $subject)
                             <option value="{{ $subject->id }}">{{ $subject->code }} — {{ $subject->name }}</option>
                         @empty
-                            <option value="inf401">INF401 — Intelligence Artificielle</option>
-                            <option value="inf402">INF402 — Compilation</option>
-                            <option value="inf403">INF403 — Securite Informatique</option>
-                            <option value="inf404">INF404 — Projet Integre</option>
+                            <option value="">— Aucune matière —</option>
                         @endforelse
                     </select>
                 </div>
@@ -174,7 +171,7 @@
                 <div class="report-item">
                     <div class="report-item-header">
                         <span class="report-subject">{{ $report->subject_name ?? 'General' }}</span>
-                        <span class="badge badge-{{ strtolower($report->status) }}">{{ $report->status }}</span>
+                        <span class="badge badge-{{ $report->status_class }}">{{ $report->status === 'pending' ? 'En attente' : ($report->status === 'in_review' ? 'En revue' : 'Résolu') }}</span>
                     </div>
                     <div class="report-desc">{{ Str::limit($report->description, 60) }}</div>
                     <div class="report-date">{{ $report->created_at->format('d M Y') }}</div>

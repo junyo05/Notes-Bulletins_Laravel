@@ -32,4 +32,44 @@ class Grade extends Model
             2
         );
     }
+
+    public function getCodeAttribute(): ?string
+    {
+        return $this->course?->code;
+    }
+
+    public function getSubjectAttribute(): ?string
+    {
+        return $this->course?->name;
+    }
+
+    public function getCoefficientAttribute(): ?int
+    {
+        return $this->course?->coefficient;
+    }
+
+    public function getTdAttribute()
+    {
+        return $this->note_td;
+    }
+
+    public function getTpAttribute()
+    {
+        return $this->note_tp;
+    }
+
+    public function getExamAttribute()
+    {
+        return $this->note_exam;
+    }
+
+    public function getFinalAttribute()
+    {
+        return $this->note_finale;
+    }
+
+    public function getValueAttribute()
+    {
+        return $this->note_finale;
+    }
 }

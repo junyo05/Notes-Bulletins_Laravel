@@ -26,10 +26,14 @@ class CourseController extends Controller
         // Sécurité : vérifier que ce cours appartient bien à ce teacher
         abort_if($course->teacher_id !== $teacher->id, 403);
 
-        // Récupérer les étudiants du bon niveau/semestre avec leurs notes
+        // Récupérer les étudiants du bon niveau avec leurs notes pour ce cours
         $students = Student::where('niveau', $course->niveau)
             ->with(['user', 'grades' => fn($q) => $q->where('course_id', $course->id)])
             ->get();
+
+        foreach ($students as $s) {
+            $s->grade = $s->grades->first();
+        }
 
         $courses = $teacher->courses()->get();
 

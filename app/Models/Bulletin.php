@@ -29,4 +29,37 @@ class Bulletin extends Model
     {
         return "{$this->niveau} — Semester {$this->semestre[1]}";
     }
+
+    public function getStudentNameAttribute(): string
+    {
+        return $this->student?->user?->name ?? '—';
+    }
+
+    public function getLevelAttribute(): string
+    {
+        return $this->niveau;
+    }
+
+    public function getSemesterAttribute(): string
+    {
+        return $this->semestre . ' ' . $this->annee_universitaire;
+    }
+
+    public function getAverageAttribute()
+    {
+        return $this->moyenne;
+    }
+
+    public function getStatusAttribute(): string
+    {
+        if ($this->is_validated && $this->is_available) {
+            return 'Validated';
+        }
+        return 'Pending';
+    }
+
+    public function getStatusClassAttribute(): string
+    {
+        return $this->is_validated && $this->is_available ? 'validated' : 'pending';
+    }
 }

@@ -135,14 +135,14 @@
             <tbody>
                 @forelse($grades ?? [] as $grade)
                 <tr>
-                    <td style="color:#6b7a99;font-size:12px">{{ $grade->code }}</td>
-                    <td style="font-weight:500">{{ $grade->subject }}</td>
-                    <td>{{ $grade->coefficient }}</td>
-                    <td>{{ $grade->td ?? '—' }}</td>
-                    <td>{{ $grade->tp ?? '—' }}</td>
-                    <td>{{ $grade->exam ?? '—' }}</td>
-                    <td><span class="grade-value {{ $grade->value >= 10 ? 'good' : 'bad' }}">{{ $grade->value }}/20</span></td>
-                    <td><span class="badge badge-provisional">Provisoir</span></td>
+                    <td style="color:#6b7a99;font-size:12px">{{ $grade->code ?? '—' }}</td>
+                    <td style="font-weight:500">{{ $grade->subject ?? '—' }}</td>
+                    <td>{{ $grade->coefficient ?? '—' }}</td>
+                    <td>{{ $grade->note_td ?? '—' }}</td>
+                    <td>{{ $grade->note_tp ?? '—' }}</td>
+                    <td>{{ $grade->note_exam ?? '—' }}</td>
+                    <td><span class="grade-value {{ ($grade->note_finale ?? 0) >= 10 ? 'good' : (($grade->note_finale ?? null) !== null ? 'bad' : '') }}">{{ $grade->note_finale !== null ? $grade->note_finale . '/20' : '—' }}</span></td>
+                    <td><span class="badge badge-provisional">Provisoire</span></td>
                 </tr>
                 @empty
                 @foreach([
@@ -167,8 +167,8 @@
             </tbody>
         </table>
         <div class="semester-summary">
-            <span class="summary-label">Semestre en cours</span>
-            <span class="summary-avg">{{ $semesterAverage ?? '13.96' }}/20</span>
+            <span class="summary-label">Moyenne du semestre</span>
+            <span class="summary-avg">{{ $semesterAverage !== null ? round($semesterAverage, 2) . '/20' : '—' }}</span>
         </div>
     </div>
 </div>

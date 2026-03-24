@@ -32,4 +32,44 @@ class Course extends Model
     {
         return $this->status === 'locked';
     }
+
+    public function getLevelAttribute(): string
+    {
+        return $this->niveau . ' - S' . ($this->semestre === 'S1' ? '1' : '2');
+    }
+
+    public function getGradesTotalAttribute(): int
+    {
+        return \App\Models\Student::where('niveau', $this->niveau)->count();
+    }
+
+    public function getCompletionPctAttribute(): int
+    {
+        $total = $this->grades_total;
+        if ($total === 0) {
+            return 0;
+        }
+        $entered = $this->grades()->whereNotNull('note_finale')->count();
+        return (int) round(($entered / $total) * 100);
+    }
+
+    public function getStatusClassAttribute(): string
+    {
+        return match ($this->status) {
+            'draft' => 'not-submitted',
+            'submitted' => 'submitted',
+            'locked' => 'locked',
+            default => 'not-submitted',
+        };
+    }
+
+    public function getStatusLabelAttribute(): string
+    {
+        return match ($this->status) {
+            'draft' => 'Non soumis',
+            'submitted' => 'Soumis',
+            'locked' => 'Verrouillé',
+            default => 'Non soumis',
+        };
+    }
 }

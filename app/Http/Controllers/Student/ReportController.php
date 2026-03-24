@@ -12,8 +12,8 @@ class ReportController extends Controller
     public function index()
     {
         $student   = Auth::user()->student;
-        $myReports = $student->reports()->latest()->get();
-        $subjects  = $student->grades()->with('course')->get()->pluck('course');
+        $myReports = $student->reports()->with('course')->latest()->get();
+        $subjects  = \App\Models\Course::whereIn('id', $student->grades()->pluck('course_id')->unique()->filter())->orderBy('code')->get();
 
         return view('student.report-issue', compact('student', 'myReports', 'subjects'));
     }

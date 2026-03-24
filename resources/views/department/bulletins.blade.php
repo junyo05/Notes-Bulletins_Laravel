@@ -163,10 +163,17 @@
                 @forelse($bulletins ?? [] as $bulletin)
                 <tr>
                     <td style="font-weight:600">{{ $bulletin->student_name }}</td>
+<<<<<<< HEAD
                     <td>{{ $bulletin->level }}</td>
                     <td>{{ $bulletin->semester }}</td>
                     <td style="font-weight:700">{{ $bulletin->average }}/20</td>
                     <td style="color:#6b7a99;font-size:12px">{{ $bulletin->generated_at->format('d M Y') }}</td>
+=======
+                    <td>{{ $bulletin->niveau }}</td>
+                    <td>{{ $bulletin->semestre }} {{ $bulletin->annee_universitaire }}</td>
+                    <td style="font-weight:700">{{ $bulletin->moyenne !== null ? $bulletin->moyenne . '/20' : '—' }}</td>
+                    <td style="color:#6b7a99;font-size:12px">{{ $bulletin->generated_at ? $bulletin->generated_at->format('d M Y') : '—' }}</td>
+>>>>>>> e1617b859cbfa5c6ca6e309f7b426888502acbb2
                     <td><span class="badge badge-{{ $bulletin->status_class }}">{{ $bulletin->status }}</span></td>
                     <td>
                         <div class="action-btns">

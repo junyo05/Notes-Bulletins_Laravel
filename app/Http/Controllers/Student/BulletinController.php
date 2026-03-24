@@ -21,12 +21,17 @@ class BulletinController extends Controller
     public function download($id)
     {
         $student  = Auth::user()->student;
-        $bulletin = $student->bulletins()->findOrFail($id);
+        $bulletin = $student->bulletins()->with('student.user')->findOrFail($id);
 
-        if (!$bulletin->is_available || !$bulletin->pdf_path) {
-            return back()->withErrors(['error' => 'Bulletin not available yet.']);
+        if (!$bulletin->is_available) {
+            return back()->with('error', 'Ce bulletin n\'est pas encore disponible.');
         }
 
-        return response()->download(storage_path('app/' . $bulletin->pdf_path));
+        if (!class_exists(\Barryvdh\DomPDF\Facade\Pdf::class)) {
+            return back()->with('info', 'Installez le package PDF : composer require barryvdh/laravel-dompdf');
+        }
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('pdf.bulletin', compact('bulletin'));
+        $filename = 'mon-bulletin-' . $bulletin->niveau . '-' . $bulletin->semestre . '.pdf';
+        return $pdf->download($filename);
     }
 }

@@ -15,7 +15,10 @@ class ReportController extends Controller
             ->latest()
             ->get();
 
-        return view('department.reports', compact('head', 'reports'));
+        $selectedId = request('report', $reports->first()?->id);
+        $selectedReport = $reports->firstWhere('id', $selectedId) ?? $reports->first();
+
+        return view('department.reports', compact('head', 'reports', 'selectedReport'));
     }
 
     public function update(Request $request, Report $report)
@@ -27,9 +30,9 @@ class ReportController extends Controller
 
         $report->update([
             'status'  => $request->status,
-            'reponse' => $request->reponse,
+            'reponse' => $request->input('reponse'),
         ]);
 
-        return back()->with('success', 'Report updated successfully.');
+        return back()->with('success', 'Rapport mis à jour.');
     }
 }
